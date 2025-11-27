@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bibinhos - Amigurumis</title>
+  <meta name="description" content="Template responsivo para loja em tons de roxo. Espaço para produtos, sobre a loja e rodapé completo." />
+
+  <style>
+    :root{
+      --purple-900: #2b0b3a;
+      --purple-700: #5b2a73;
+      --purple-500: #7e4db3;
+      --purple-300: #b99ce6;
+      --accent: #ffd7f0;
+      --muted: #f5f3f8;
+      --text: #1f1330;
+    }
+
+    /* Reset simples */
+    *{box-sizing:border-box;margin:0;padding:0}
+    img{max-width:100%;display:block}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--text); background:linear-gradient(180deg,var(--muted),#fff);}
+
+    /* Navbar */
+    .nav{
+      background:linear-gradient(90deg,var(--purple-900),var(--purple-700));
+      color:white;
+      padding:1rem 1.25rem;
+      position:sticky;top:0;z-index:50;
+      box-shadow:0 6px 18px rgba(43,11,58,0.12);
+    }
+    .nav .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1200px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:.6rem;font-weight:700}
+    .brand .logo{width:44px;height:44px;border-radius:8px;background:var(--purple-300);display:flex;align-items:center;justify-content:center;color:var(--purple-900);font-weight:800}
+    .nav-links{display:none}
+    .nav-actions{display:flex;align-items:center;gap:.5rem}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.18);padding:.45rem .8rem;border-radius:8px;color:white;font-weight:600}
+
+    /* Hero */
+    .hero{max-width:1200px;margin:1.75rem auto;padding:1.5rem;display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+    .hero-card{background:linear-gradient(180deg,var(--purple-300),#fff);border-radius:14px;padding:1.25rem;box-shadow:0 8px 30px rgba(124,77,171,0.08)}
+
+    .grid{
+      display:grid;gap:1rem;
+    }
+
+    /* Produtos */
+    .products{max-width:1200px;margin:1rem auto;padding:0 1.25rem}
+    .products-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+    .product-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .card{background:white;border-radius:12px;padding:0.75rem;box-shadow:0 6px 18px rgba(43,11,58,0.06);display:flex;flex-direction:column}
+    .product-img{height:180px;border-radius:8px;overflow:hidden;background:linear-gradient(180deg,var(--purple-500),var(--purple-300));display:flex;align-items:center;justify-content:center;color:white;font-size:1.25rem}
+    .product-info{padding:.6rem 0;flex:1;display:flex;flex-direction:column;gap:.5rem}
+    .price{font-weight:800;color:var(--purple-700)}
+    .tag{font-size:.8rem;padding:.2rem .5rem;border-radius:999px;background:var(--accent);color:var(--purple-900);display:inline-block}
+    .card-footer{display:flex;gap:.5rem;margin-top:.5rem}
+    .btn-primary{background:var(--purple-700);color:white;padding:.5rem .75rem;border-radius:8px;border:0;font-weight:700}
+
+    /* Sobre */
+    .about{max-width:1000px;margin:2rem auto;padding:1rem;background:linear-gradient(180deg,rgba(123,58,145,0.06),transparent);border-radius:12px}
+    .about-grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+
+    /* Footer */
+    footer{background:var(--purple-900);color:rgba(255,255,255,0.95);padding:2rem 1rem;margin-top:2rem}
+    .footer-container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:1rem}
+    .footer-top{display:flex;flex-direction:column;gap:1rem}
+    .footer-cols{display:grid;grid-template-columns:1fr;gap:1rem}
+    .socials{display:flex;gap:.6rem}
+    .socials a{background:rgba(255,255,255,0.08);padding:.45rem;border-radius:6px;display:inline-flex}
+    .footer-bottom{font-size:.9rem;opacity:.9;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.06)}
+
+    /* Responsive */
+    @media(min-width:720px){
+      .nav-links{display:flex;gap:1rem;align-items:center}
+      .hero{grid-template-columns:1fr 420px}
+      .product-grid{grid-template-columns:repeat(3,1fr)}
+      .about-grid{grid-template-columns:1fr 420px}
+      .footer-container{grid-template-columns:1fr 1fr}
+    }
+    @media(min-width:1024px){
+      .product-grid{grid-template-columns:repeat(4,1fr)}
+      .footer-cols{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Utility */
+    .container{max-width:1200px;margin:0 auto}
+    h1,h2,h3{color:var(--purple-900)}
+    p{line-height:1.45}
+
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="container">
+      <div class="brand">
+        <div class="logo"><img src="img/Captura_de_tela_2025-11-27_140526-removebg-preview.png" alt=""></div>
+        <div>
+          <div style="font-size:1.02rem">Bibinhos</div>
+          <small style="opacity:.85">Amigurumis</small>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="#produtos" style="color:white;text-decoration:none">Produtos</a>
+        <a href="#sobre" style="color:rgba(255,255,255,0.9);text-decoration:none">Sobre</a>
+        <a href="#contato" style="color:rgba(255,255,255,0.9);text-decoration:none">Contato</a>
+      </div>
+
+      <div class="nav-actions">
+        <button class="btn">Entrar</button>
+        <button class="btn">Carrinho (0)</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-card">
+        <h1>Bem-vindo à Bibinhos</h1>
+        <p style="margin-top:.5rem">Design curado, entrega rápida — confira nossas novidades em destaque abaixo.</p>
+        <div style="margin-top:1rem;display:flex;gap:.5rem">
+          <button class="btn-primary">Ver novidades</button>
+          <button class="btn" style="background:transparent">Coleções</button>
+        </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Promoção da Semana</h3>
+        <p>Frete grátis para compras acima de R$150. Use código: BIBINHOS10</p>
+      </aside>
+    </section>
+
+    <section id="produtos" class="products">
+      <div class="products-header">
+        <h2>Produtos</h2>
+        <small>Mostrando produtos em destaque</small>
+      </div>
+
+      <div class="product-grid grid">
+
+        <!-- Exemplo de card de produto (repita/clone conforme necessário) -->
+        <article class="card">
+          <img src="img/receita-chaveiro-ursinhos-carinhosos-amigurumi-pdf-amigurumi.webp">
+          <div class="product-info">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="font-size:1rem">Chaveiro</h3>
+              <span class="tag">Novo</span>
+            </div>
+            <p>Chaveiros personalizados de crochê (10cm).</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="price">R$ 30,00</div>
+              <div style="font-size:.85rem;opacity:.8">Avaliação: ★★★★☆</div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-primary">Comprar</button>
+              <button class="btn" style="border:1px solid rgba(43,11,58,0.08)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/WhatsApp-Image-2023-03-08-at-20.59.40-2_resized.jpg">
+          <div class="product-info">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="font-size:1rem">Amigurumi pequeno</h3>
+              <span class="tag">Oferta</span>
+            </div>
+            <p>Amigurumi personalizado (20cm)</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="price">R$ 50,00</div>
+              <div style="font-size:.85rem;opacity:.8">Em estoque</div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-primary">Comprar</button>
+              <button class="btn" style="border:1px solid rgba(43,11,58,0.08)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="img/il_800x800.5960448178_ec6s_resized.jpg">
+          <div class="product-info">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="font-size:1rem">Amigurumi grande</h3>
+              <span class="tag">Mais vendido</span>
+            </div>
+            <p>Amigurumi personalizado (30cm).</p>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div class="price">R$ 80,00</div>
+              <div style="font-size:.85rem;opacity:.8">Entrega em 2 dias</div>
+            </div>
+            <div class="card-footer">
+              <button class="btn-primary">Comprar</button>
+              <button class="btn" style="border:1px solid rgba(43,11,58,0.08)">Ver</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section id="sobre" class="about">
+      <div class="about-grid">
+        <div>
+          <h2>Sobre a Loja</h2>
+          <p style="margin-top:.5rem">A Bibinhos nasceu com a missão de estimular a criatividade através do crochê, trabalhando com nossos clientes para
+            criar personagens de amigurumis.
+          </p>
+          <ul style="margin-top:.8rem;list-style:disc;padding-left:1rem">
+            <li>Produtos selecionados</li>
+            <li>Garantia de 30 dias</li>
+            <li>Envio rápido e seguro</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Informações rápidas</h3>
+          <p><strong>Horário de atendimento:</strong> Seg–Sex 9:00–18:00</p>
+          <p><strong>Telefone:</strong> (11) 9 9999-9999</p>
+          <p><strong>Email:</strong> bibinhos@gmail.com</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contato" class="container" style="margin-top:1.25rem;padding:1rem">
+      <h2>Contato</h2>
+      <p style="margin-top:.5rem">Tem dúvida? Preencha o formulário abaixo.</p>
+      <form style="margin-top:.75rem;display:grid;gap:.6rem;max-width:700px">
+        <input type="text" placeholder="Seu nome" style="padding:.6rem;border-radius:8px;border:1px solid rgba(43,11,58,0.08)" />
+        <input type="email" placeholder="Seu email" style="padding:.6rem;border-radius:8px;border:1px solid rgba(43,11,58,0.08)" />
+        <textarea placeholder="Mensagem" rows="4" style="padding:.6rem;border-radius:8px;border:1px solid rgba(43,11,58,0.08)"></textarea>
+        <div style="display:flex;gap:.6rem">
+          <button class="btn-primary" type="button">Enviar</button>
+          <button class="btn" type="reset">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <div class="footer-top">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem">
+          <div>
+            <h3>Loja Bibinhos</h3>
+          </div>
+          <div class="socials">
+            <a href="#" aria-label="Instagram">IG</a>
+            <a href="#" aria-label="Facebook">FB</a>
+            <a href="#" aria-label="TikTok">TT</a>
+          </div>
+        </div>
+
+        <div class="footer-cols" style="margin-top:1rem">
+          <div>
+            <h4>Suporte</h4>
+            <ul style="list-style:none;margin-top:.5rem;line-height:1.8">
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">FAQ</a></li>
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">Política de Trocas</a></li>
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">Entrega</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Empresa</h4>
+            <ul style="list-style:none;margin-top:.5rem;line-height:1.8">
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">Sobre</a></li>
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">Trabalhe conosco</a></li>
+              <li><a href="#" style="color:inherit;text-decoration:none;opacity:.9">Blog</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>Assine nossa newsletter</h4>
+            <p>Receba novidades e promoções por email.</p>
+            <form style="display:flex;gap:.5rem;margin-top:.5rem">
+              <input type="email" placeholder="seu@email.com" style="padding:.45rem .6rem;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:transparent;color:inherit" />
+              <button class="btn-primary" type="button">Assinar</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+          <small>© 2025 Bibinhos — Todos os direitos reservados</small>
+          <small>Desenvolvido com ♥</small>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
